@@ -250,9 +250,10 @@ function ExecutionLog({
     ? subDAGQuery
     : dagRunQuery;
 
-  // Transform SSE data to match LogWithPagination interface
+  // The same object until the next event: the effect below stores it, and a
+  // copy made on each render would store and render without end.
   const sseLogData: LogWithPagination | null =
-    useSSE && sseResult.data ? { ...sseResult.data.schedulerLog } : null;
+    useSSE && sseResult.data ? sseResult.data.schedulerLog : null;
 
   // The live end of the log: the bottom when the oldest line is at the top,
   // the top when the newest line is.
